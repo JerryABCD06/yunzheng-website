@@ -432,7 +432,7 @@
         brand.style.setProperty("--brand-x", clamp(brandPercent, -20, 120).toFixed(2));
       }
 
-      var reveal = event.target.closest(".reveal");
+      var reveal = event.target.closest(".reveal, [data-pointer-sheen]");
       if (reveal) {
         var revealRect = reveal.getBoundingClientRect();
         reveal.style.setProperty("--mx", (event.clientX - revealRect.left).toFixed(1) + "px");

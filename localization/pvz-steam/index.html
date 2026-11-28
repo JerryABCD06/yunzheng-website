@@ -8,11 +8,12 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f3f3f3">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <script src="/assets/js/boot.js?v=20261128-6"></script>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-6">
-  <script src="/assets/js/links.js?v=20261128-6" defer></script>
-  <script src="/assets/js/site.js?v=20261128-6" defer></script>
-  <script src="/assets/js/disclaimer.js?v=20261128-6" defer></script>
+  <script src="/assets/js/boot.js?v=20261128-7"></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-7">
+  <script src="/assets/js/links.js?v=20261128-7" defer></script>
+  <script src="/assets/js/site.js?v=20261128-7" defer></script>
+  <script src="/assets/js/carousel.js?v=20261128-7" defer></script>
+  <script src="/assets/js/disclaimer.js?v=20261128-7" defer></script>
 </head>
 <body class="game-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -81,22 +82,59 @@
       </nav>
 
       <div class="game-hero">
-        <div class="game-media enter" style="--i: 1">
-          <div class="game-shot game-shot--steam" role="img" aria-label="植物大战僵尸 Steam 版游戏截图占位，16 比 9">
-            <div class="game-shot__center" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-              <strong>游戏截图位</strong>
-              <span>16:9 / 待补充</span>
+        <div class="game-media game-media--carousel enter" style="--i: 1" data-carousel role="region" aria-roledescription="轮播图" aria-label="Steam 版宣传图轮播">
+          <div class="game-shot game-shot--steam game-shot--carousel" data-carousel-viewport>
+            <div class="game-shot__track" id="steam-carousel-track" data-carousel-track>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="选卡页面">
+                <img src="/assets/img/pvz-steam/01.webp" alt="Steam 版植物选择界面，显示植物卡牌与右侧僵尸" width="801" height="633" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="僵尸大头贴页面">
+                <img src="/assets/img/pvz-steam/02.webp" alt="Steam 版僵尸大头贴页面，可自定义僵尸外观" width="801" height="633" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="“帮助”">
+                <img src="/assets/img/pvz-steam/03.webp" alt="Steam 版游戏帮助页面，纸上写有游戏说明" width="801" height="633" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="成就页面">
+                <img src="/assets/img/pvz-steam/04.webp" alt="Steam 版成就页面，展示多项成就与解锁条件" width="801" height="633" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="MV">
+                <img src="/assets/img/pvz-steam/05.webp" alt="Steam 版 MV 页面，向日葵在草坪舞台上演唱，周围是僵尸" width="801" height="633" loading="eager" decoding="async">
+              </figure>
             </div>
-            <span class="game-shot__tag" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-              截图 01
+
+            <button class="game-shot__nav game-shot__nav--prev" type="button" data-carousel-prev aria-label="上一张宣传图" aria-controls="steam-carousel-track">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="game-shot__nav game-shot__nav--next" type="button" data-carousel-next aria-label="下一张宣传图" aria-controls="steam-carousel-track">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <span class="sr-only" aria-live="polite" data-carousel-live></span>
+          </div>
+
+          <div class="game-caption game-caption--carousel">
+            <span class="game-caption__current">
+              <span class="game-caption__num" data-carousel-num>01</span>
+              <span class="game-caption__label" data-carousel-caption>选卡页面</span>
             </span>
+            <div class="game-caption__dots" data-carousel-dots role="group" aria-label="选择宣传图">
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 1 张：选卡页面" aria-current="true"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 2 张：僵尸大头贴页面"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 3 张：“帮助”"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 4 张：成就页面"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 5 张：MV"></button>
+            </div>
+            <span class="game-caption__id">STEAM / 01–05</span>
           </div>
-          <div class="game-caption">
-            <span>汉化效果截图将放在这里。</span>
-            <span class="game-caption__id">STEAM / 01</span>
-          </div>
+
+          <noscript>
+            <style>
+              .game-shot--carousel { aspect-ratio: auto; }
+              .game-shot__track { display: block; transform: none !important; }
+              .game-shot__slide { display: block; width: 100%; height: auto; padding: 0 0 12px; }
+              .game-shot__slide img { height: auto; }
+              .game-caption__dots { display: none !important; }
+            </style>
+          </noscript>
         </div>
 
         <div class="game-info enter" style="--i: 2">
@@ -113,9 +151,13 @@
           <div class="game-download">
             <div class="game-download__head">
               <span class="game-download__title">下载补丁</span>
-              <span class="game-download__hint">双网盘</span>
+              <span class="game-download__hint">三网盘</span>
             </div>
-            <div class="download-grid">
+            <div class="download-grid download-grid--steam">
+              <a class="dl-btn reveal" href="https://wwavm.lanzoue.com/b01jtl71hc" target="_blank" rel="noopener noreferrer" aria-label="蓝奏云下载（提取码 g7eo，在新标签页打开）">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.45-7.98A5.5 5.5 0 0 1 17.4 9.4 3.5 3.5 0 0 1 17.5 18"/><path d="M12 11v7m0 0-3-3m3 3 3-3"/></svg>
+                蓝奏云（g7eo）
+              </a>
               <a class="dl-btn reveal" data-download="steam" data-provider="baidu" aria-disabled="true" aria-label="下载 Steam 版汉化补丁 — 百度网盘">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.45-7.98A5.5 5.5 0 0 1 17.4 9.4 3.5 3.5 0 0 1 17.5 18"/><path d="M12 11v7m0 0-3-3m3 3 3-3"/></svg>
                 百度网盘
@@ -180,7 +222,7 @@
         <p>使用、修改或分发该项目文件时，请遵循各项目适用的许可条款。</p>
         <p class="project-modal__special"><strong>特别说明</strong>：将该项目用于《植物大战僵尸》的官方版本、DLC 版或 Better Expansion 等相关游戏时，使用者仍须自行确保已获得相应权利。项目文件的开放及其所附许可，不代表授予任何原游戏、DLC 或第三方内容的权利。</p>
       </div>
-      <a class="dl-btn project-modal__download" data-provider="quark" data-project-modal-download href="https://pan.quark.cn/s/c6b2a2a66872?pwd=JAxq" target="_blank" rel="noopener noreferrer">
+      <a class="dl-btn project-modal__download" data-pointer-sheen data-provider="quark" data-project-modal-download href="https://pan.quark.cn/s/c6b2a2a66872?pwd=JAxq" target="_blank" rel="noopener noreferrer">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.45-7.98A5.5 5.5 0 0 1 17.4 9.4 3.5 3.5 0 0 1 17.5 18"/><path d="M12 11v7m0 0-3-3m3 3 3-3"/></svg>
         夸克网盘下载
       </a>

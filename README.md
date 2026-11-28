@@ -52,16 +52,15 @@ window.WYZ_LINKS = {
 
 ### 截图
 
-DLC 版详情页已换成实拍素材：
+DLC 版和 Steam 版详情页已换成实拍素材：
 
-- `0.png` 为封面，用在首页 DLC 卡片的外侧图框；
-- `1.png`–`6.png` 按顺序填进 DLC 详情页原有的左侧图框内，做成应用商店式轮播；
-- 已转成 WebP，放在 `assets/img/pvz-dlc/`。
+- 各自的 `0.png` 为封面，用在首页对应项目卡片的外侧图框；
+- DLC 的 `1.png`–`6.png`、Steam 的 `1`–`5` 按顺序填进详情页原有的左侧图框内，做成应用商店式轮播；
+- 已转成 WebP，分别放在 `assets/img/pvz-dlc/` 和 `assets/img/pvz-steam/`。
 
 其余截图位置仍是 CSS/SVG 占位框，没有假装成真实截图的素材。
 
-- 首页汉化卡片：16:9
-- Steam / Better Expansion 详情页：16:9
+- Better Expansion 详情页：16:9
 - 软件页：16:9，两处
 
 替换时保留外框，把占位框内容换成 `<img>` 即可；建议提供 1920×1080 或更高分辨率的 WebP/AVIF。截图应加 `loading="lazy"`（首屏图除外）和 `alt`。
