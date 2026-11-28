@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/links.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/carousel.js" defer></script>
 </head>
 <body class="game-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -80,22 +81,63 @@
       </nav>
 
       <div class="game-hero">
-        <div class="game-media enter" style="--i: 1">
-          <div class="game-shot game-shot--dlc" role="img" aria-label="植物大战僵尸 DLC 版游戏截图占位，16 比 9">
-            <div class="game-shot__center" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-              <strong>游戏截图位</strong>
-              <span>16:9 / 待补充</span>
+        <div class="game-media game-media--carousel enter" style="--i: 1" data-carousel role="region" aria-roledescription="轮播图" aria-label="DLC 版宣传图轮播">
+          <div class="game-shot game-shot--dlc game-shot--carousel" data-carousel-viewport>
+            <div class="game-shot__track" id="dlc-carousel-track" data-carousel-track>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="主菜单">
+                <img src="/assets/img/pvz-dlc/01.webp" alt="《植物大战僵尸》DLC 版主菜单，显示冒险模式、迷你游戏、益智模式与生存模式入口" width="801" height="639" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="植物选择">
+                <img src="/assets/img/pvz-dlc/02.webp" alt="DLC 版植物选择界面，左侧为植物卡牌，右侧为僵尸图鉴" width="801" height="639" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="郊区图鉴">
+                <img src="/assets/img/pvz-dlc/03.webp" alt="DLC 版郊区图鉴中的缩小紫罗兰页面" width="801" height="639" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="疯狂戴夫的商店">
+                <img src="/assets/img/pvz-dlc/04.webp" alt="DLC 版疯狂戴夫的商店界面，展示多个礼包与载具" width="800" height="639" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="挑战模式">
+                <img src="/assets/img/pvz-dlc/05.webp" alt="DLC 版挑战模式夜间场景入口" width="801" height="639" loading="eager" decoding="async">
+              </figure>
+              <figure class="game-shot__slide" data-carousel-slide data-caption="主视觉">
+                <img src="/assets/img/pvz-dlc/06.webp" alt="DLC 版主视觉：植物与僵尸在街道两侧对峙，底部为 Plants vs. Zombies DLC Edition 标志" width="801" height="639" loading="eager" decoding="async">
+              </figure>
             </div>
-            <span class="game-shot__tag" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-              截图 02
-            </span>
+
+            <button class="game-shot__nav game-shot__nav--prev" type="button" data-carousel-prev aria-label="上一张宣传图" aria-controls="dlc-carousel-track">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="game-shot__nav game-shot__nav--next" type="button" data-carousel-next aria-label="下一张宣传图" aria-controls="dlc-carousel-track">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <span class="sr-only" aria-live="polite" data-carousel-live></span>
           </div>
+
           <div class="game-caption">
-            <span>汉化效果截图将放在这里。</span>
-            <span class="game-caption__id">DLC / 02</span>
+            <span class="game-caption__current">
+              <span class="game-caption__num" data-carousel-num>01</span>
+              <span data-carousel-caption>主菜单</span>
+            </span>
+            <div class="game-caption__dots" data-carousel-dots role="group" aria-label="选择宣传图">
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 1 张：主菜单" aria-current="true"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 2 张：植物选择"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 3 张：郊区图鉴"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 4 张：疯狂戴夫的商店"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 5 张：挑战模式"></button>
+              <button class="game-caption__dot" type="button" data-carousel-dot aria-label="第 6 张：主视觉"></button>
+            </div>
+            <span class="game-caption__id">DLC / 01–06</span>
           </div>
+
+          <noscript>
+            <style>
+              .game-shot--carousel { aspect-ratio: auto; }
+              .game-shot__track { display: block; transform: none !important; }
+              .game-shot__slide { display: block; width: 100%; height: auto; padding: 0 0 12px; }
+              .game-shot__slide img { height: auto; }
+              .game-caption__dots { display: none !important; }
+            </style>
+          </noscript>
         </div>
 
         <div class="game-info enter" style="--i: 2">
