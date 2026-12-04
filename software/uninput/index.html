@@ -13,10 +13,10 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#10110e">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <script src="/assets/js/boot.js?v=20261128-11"></script>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-11">
-  <link rel="stylesheet" href="/assets/css/uninput.css?v=20261128-11">
-  <script src="/assets/js/site.js?v=20261128-11" defer></script>
+  <script src="/assets/js/boot.js?v=20261128-13"></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-13">
+  <link rel="stylesheet" href="/assets/css/uninput.css?v=20261128-13">
+  <script src="/assets/js/site.js?v=20261128-13" defer></script>
 </head>
 <body class="uninput-page">
   <a class="skip-link" href="#main">
@@ -190,7 +190,7 @@
                                     <path d="m10.5 9 6 6m0-6-6 6"></path>
                                 </svg>
                             </button>
-                            <button class="action enter" id="enter" type="button" aria-label="回车：输入码点时输出字符，否则换行" title="回车">
+                            <button class="action enter-key" id="enter" type="button" aria-label="回车：输入码点时输出字符，否则换行" title="回车">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M20 4.5v7.2a4.3 4.3 0 0 1-4.3 4.3H4.5"></path>
                                     <path d="m9.3 11.6-4.8 4.4 4.8 4.4"></path>
@@ -629,11 +629,26 @@
             els.values.addEventListener("click", (event) => {
                 const button = event.target.closest("[data-value]");
                 if (!button) return;
+                flashButton(button);
                 pressValue(button.dataset.value);
             });
 
-            els.backspace.addEventListener("click", pressBackspace);
-            els.enter.addEventListener("click", pressEnter);
+            els.backspace.addEventListener("click", () => {
+                flashButton(els.backspace);
+                pressBackspace();
+            });
+            els.enter.addEventListener("click", () => {
+                flashButton(els.enter);
+                pressEnter();
+            });
+
+            document.querySelectorAll(".screen .key, .screen .action").forEach((button) => {
+                const release = () => button.classList.remove("is-pressed");
+                button.addEventListener("pointerdown", () => button.classList.add("is-pressed"));
+                button.addEventListener("pointerup", release);
+                button.addEventListener("pointercancel", release);
+                button.addEventListener("pointerleave", release);
+            });
 
             els.outputBody.addEventListener("click", (event) => {
                 const unit = event.target.closest ? event.target.closest(".glyph-unit") : null;

@@ -59,10 +59,13 @@ DLC 版、Steam 版和《死亡细胞》详情页已换成实拍素材：
 - PvZ 图片已转成 WebP，分别放在 `assets/img/pvz-dlc/` 和 `assets/img/pvz-steam/`；
 - 《死亡细胞》封面与 4 张预览图取自对应的 Steam 创意工坊页面，放在 `assets/img/dead-cells/`。
 
+No Uninstall Icon 的两组截图也已换成实拍，裁掉了 Windows 窗口外缘和圆角，再用站点自己的圆角框封装；文件在 `assets/img/no-uninstall-icon/`。
+
 其余截图位置仍是 CSS/SVG 占位框，没有假装成真实截图的素材。
 
 - Better Expansion 详情页：16:9
-- 软件页：16:9；UNiNPUT 页面直接使用自带原型，没有额外补截图
+- Media Cast 软件页：16:9
+- UNiNPUT 页面直接使用自带原型，没有额外补截图
 
 替换时保留外框，把占位框内容换成 `<img>` 即可；建议提供 1920×1080 或更高分辨率的 WebP/AVIF。截图应加 `loading="lazy"`（首屏图除外）和 `alt`。
 
