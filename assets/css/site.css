@@ -2167,17 +2167,17 @@ main {
   --card-glow: rgba(100, 82, 210, 0.28);
 }
 
-.software-card--uniinput {
+.software-card--uninput {
   --card-bg-a: #10110e;
   --card-bg-b: #191b14;
   --card-glow: rgba(216, 255, 67, 0.16);
 }
 
-.software-card--uniinput .software-card__visual::after {
+.software-card--uninput .software-card__visual::after {
   opacity: 0.42;
 }
 
-.uniinput-mini {
+.uninput-mini {
   position: absolute;
   z-index: 2;
   right: 9%;
@@ -2195,14 +2195,14 @@ main {
   transform: rotate(-2deg);
 }
 
-.uniinput-mini__head {
+.uninput-mini__head {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
 
-.uniinput-mini__mark {
+.uninput-mini__mark {
   display: inline-grid;
   place-items: center;
   width: 27px;
@@ -2215,13 +2215,13 @@ main {
   font-weight: 700;
 }
 
-.uniinput-mini__name {
+.uninput-mini__name {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.uniinput-mini__meta {
+.uninput-mini__meta {
   margin-left: auto;
   color: rgba(242, 236, 223, 0.42);
   font-size: 6px;
@@ -2229,7 +2229,7 @@ main {
   white-space: nowrap;
 }
 
-.uniinput-mini__readout {
+.uninput-mini__readout {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -2241,13 +2241,13 @@ main {
   background: rgba(242, 236, 223, 0.045);
 }
 
-.uniinput-mini__readout code {
+.uninput-mini__readout code {
   color: #d8ff43;
   font-size: 12px;
   letter-spacing: 0.04em;
 }
 
-.uniinput-mini__readout strong {
+.uninput-mini__readout strong {
   color: #f2ecdf;
   font-family: "Songti SC", "SimSun", serif;
   font-size: 30px;
@@ -2255,14 +2255,14 @@ main {
   line-height: 1;
 }
 
-.uniinput-mini__keys {
+.uninput-mini__keys {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
   margin-top: 12px;
 }
 
-.uniinput-mini__keys span {
+.uninput-mini__keys span {
   display: grid;
   place-items: center;
   min-height: 27px;
@@ -2273,21 +2273,21 @@ main {
   font-size: 9px;
 }
 
-.uniinput-mini__keys span:nth-child(11) {
+.uninput-mini__keys span:nth-child(11) {
   border-color: rgba(255, 91, 50, 0.5);
   background: rgba(255, 91, 50, 0.16);
   color: #ffb39c;
 }
 
 @media (max-width: 640px) {
-  .uniinput-mini {
+  .uninput-mini {
     right: 8%;
     bottom: 9%;
     width: 82%;
     padding: 13px;
   }
 
-  .uniinput-mini__keys span {
+  .uninput-mini__keys span {
     min-height: 23px;
   }
 }
