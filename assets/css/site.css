@@ -4002,11 +4002,6 @@ body.project-modal-open {
   text-transform: uppercase;
 }
 
-.screenshot-figure--image {
-  width: min(100%, 1040px);
-  margin-inline: auto;
-}
-
 .screenshot-frame {
   position: relative;
   overflow: hidden;
@@ -4018,22 +4013,6 @@ body.project-modal-open {
     linear-gradient(145deg, var(--placeholder-a), var(--placeholder-b));
   box-shadow: var(--shadow-8);
   isolation: isolate;
-}
-
-.screenshot-frame--image {
-  padding: 0;
-  background: var(--bg-deep);
-}
-
-.screenshot-frame--image::before,
-.screenshot-frame--image::after {
-  display: none;
-}
-
-.screenshot-frame--image img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .screenshot-frame::before {
@@ -4140,6 +4119,15 @@ body.project-modal-open {
   opacity: 0.66;
 }
 
+.screenshot-frame__image {
+  position: relative;
+  z-index: 2;
+  width: 70%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--shadow-8);
+  object-fit: contain;
+}
 .screenshot-frame__mock {
   position: absolute;
   z-index: 1;
