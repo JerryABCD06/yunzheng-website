@@ -52,16 +52,17 @@ window.WYZ_LINKS = {
 
 ### 截图
 
-DLC 版和 Steam 版详情页已换成实拍素材：
+DLC 版、Steam 版和《死亡细胞》详情页已换成实拍素材：
 
-- 各自的 `0.png` 为封面，用在首页对应项目卡片的外侧图框；
+- PvZ 各自的 `0.png` 为封面，用在首页对应项目卡片的外侧图框；
 - DLC 的 `1.png`–`6.png`、Steam 的 `1`–`5` 按顺序填进详情页原有的左侧图框内，做成应用商店式轮播；
-- 已转成 WebP，分别放在 `assets/img/pvz-dlc/` 和 `assets/img/pvz-steam/`。
+- PvZ 图片已转成 WebP，分别放在 `assets/img/pvz-dlc/` 和 `assets/img/pvz-steam/`；
+- 《死亡细胞》封面与 4 张预览图取自对应的 Steam 创意工坊页面，放在 `assets/img/dead-cells/`。
 
 其余截图位置仍是 CSS/SVG 占位框，没有假装成真实截图的素材。
 
 - Better Expansion 详情页：16:9
-- 软件页：16:9，两处
+- 软件页：16:9；UNiINPUT 页面直接使用自带原型，没有额外补截图
 
 替换时保留外框，把占位框内容换成 `<img>` 即可；建议提供 1920×1080 或更高分辨率的 WebP/AVIF。截图应加 `loading="lazy"`（首屏图除外）和 `alt`。
 

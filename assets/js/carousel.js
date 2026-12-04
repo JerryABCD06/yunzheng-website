@@ -18,6 +18,18 @@
     var index = 0;
     var pointerStart = null;
 
+    function currentLang() {
+      return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "zh";
+    }
+
+    function captionFor(slide) {
+      return (
+        slide.getAttribute("data-caption-" + currentLang()) ||
+        slide.getAttribute("data-caption") ||
+        ""
+      );
+    }
+
     function render(announce) {
       track.style.transform = "translate3d(" + (-index * 100) + "%, 0, 0)";
 
@@ -33,7 +45,7 @@
         number.textContent = String(index + 1).padStart(2, "0");
       }
       if (caption) {
-        caption.textContent = slides[index].getAttribute("data-caption") || "";
+        caption.textContent = captionFor(slides[index]);
       }
 
       dots.forEach(function (dot, dotIndex) {
@@ -45,9 +57,11 @@
       });
 
       if (announce && live) {
+        var title = captionFor(slides[index]);
         live.textContent =
-          "第 " + (index + 1) + " 张，共 " + slides.length + " 张：" +
-          (slides[index].getAttribute("data-caption") || "");
+          currentLang() === "en"
+            ? "Slide " + (index + 1) + " of " + slides.length + ": " + title
+            : "第 " + (index + 1) + " 张，共 " + slides.length + " 张：" + title;
       }
     }
 
@@ -114,6 +128,15 @@
 
       viewport.addEventListener("pointercancel", function () {
         pointerStart = null;
+      });
+    }
+
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        render(false);
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-lang"]
       });
     }
 
